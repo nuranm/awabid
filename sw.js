@@ -1,4 +1,4 @@
-const CACHE = 'awabid-v2';
+const CACHE = 'awabid-v3';
 const SHELL = ['./', './index.html', './app.js.gz', './manifest.webmanifest', './icon-192.png', './icon-512.png'];
 
 self.addEventListener('install', (event) => {
