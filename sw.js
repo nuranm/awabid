@@ -1,4 +1,4 @@
-const CACHE = 'awabid-v1';
+const CACHE = 'awabid-v2';
 const SHELL = ['./', './index.html', './app.js.gz', './manifest.webmanifest', './icon-192.png', './icon-512.png'];
 
 self.addEventListener('install', (event) => {
@@ -16,14 +16,17 @@ self.addEventListener('fetch', (event) => {
     if (request.method !== 'GET') return;
     const url = new URL(request.url);
     if (url.origin !== self.location.origin) return;
-    if (request.mode === 'navigate') {
+
+    // الشبكة الأول للصفحة وللبندل، والكاش لو مفيش نت
+    if (request.mode === 'navigate' || url.pathname.endsWith('/app.js.gz')) {
         event.respondWith(fetch(request).then((response) => {
             const copy = response.clone();
-            caches.open(CACHE).then((cache) => cache.put('./index.html', copy));
+            caches.open(CACHE).then((cache) => cache.put(request, copy));
             return response;
-        }).catch(() => caches.match('./index.html')));
+        }).catch(() => caches.match(request).then((hit) => hit || caches.match('./index.html'))));
         return;
     }
+
     event.respondWith(caches.match(request).then((hit) => hit || fetch(request).then((response) => {
         const copy = response.clone();
         caches.open(CACHE).then((cache) => cache.put(request, copy));
