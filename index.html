@@ -109,6 +109,26 @@ body{overscroll-behavior-y:none;}
   .awb-build{min-height:44px;}
   .awb-bl{font-size:18px;min-width:26px;}
 }
+
+/* entrance stagger v1 */
+@keyframes awbRiseIn { from { opacity: 0; transform: translate3d(0, 12px, 0); } to { opacity: 1; transform: translate3d(0, 0, 0); } }
+.awb-in > .awb-top, .awb-in > .awb-meaning, .awb-in > .awb-hud, .awb-in > .awb-build,
+.awb-in > .awb-hand, .awb-in > .awb-helps, .awb-in > .awb-actions, .awb-in > .awb-msg,
+.awb-in > .awb-chbanner, .awb-in > .g-modes, .awb-in > .awb-btn, .awb-in > .awb-end > * {
+  animation: awbRiseIn 260ms cubic-bezier(0.2, 0.7, 0.3, 1) both;
+}
+.awb-in > :nth-child(1) { animation-delay: 0ms; }
+.awb-in > :nth-child(2) { animation-delay: 45ms; }
+.awb-in > :nth-child(3) { animation-delay: 90ms; }
+.awb-in > :nth-child(4) { animation-delay: 135ms; }
+.awb-in > :nth-child(5) { animation-delay: 180ms; }
+.awb-in > :nth-child(6) { animation-delay: 225ms; }
+.awb-in > :nth-child(7) { animation-delay: 270ms; }
+.awb-in > :nth-child(8) { animation-delay: 315ms; }
+@media (prefers-reduced-motion: reduce) {
+  .awb-in > * { animation: none !important; }
+}
+html.awb-nomotion .awb-in > * { animation: none !important; }
 </style>
 </head>
 <body>
@@ -163,10 +183,20 @@ body{overscroll-behavior-y:none;}
   }
   var t = null;
   function sched() { if (t) return; t = setTimeout(function () { t = null; fix(); }, 50); }
+  function mark() {
+    var els = document.querySelectorAll('.awb-start, .awb-board, .awb-end');
+    for (var i = 0; i < els.length; i++) {
+      var c = els[i];
+      if (c.getAttribute('data-anim') === '1') continue;
+      c.setAttribute('data-anim', '1');
+      c.classList.add('awb-in');
+      (function (el) { setTimeout(function () { el.classList.remove('awb-in'); }, 900); })(c);
+    }
+  }
   function start() {
-    fix();
+    mark(); fix();
     var root = document.getElementById('root') || document.body;
-    new MutationObserver(sched).observe(root, { childList: true, subtree: true });
+    new MutationObserver(function () { mark(); sched(); }).observe(root, { childList: true, subtree: true });
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start);
   else start();
