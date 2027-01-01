@@ -1,5 +1,5 @@
-const CACHE = 'awabid-v3';
-const SHELL = ['./', './index.html', './app.js.gz', './manifest.webmanifest', './icon-192.png', './icon-512.png'];
+const CACHE = 'awabid-v4';
+const SHELL = ['./', './index.html', './app.js.gz', './eggs.js', './eggs.css', './manifest.webmanifest', './icon-192.png', './icon-512.png'];
 
 self.addEventListener('install', (event) => {
     event.waitUntil(caches.open(CACHE).then((cache) => cache.addAll(SHELL)).then(() => self.skipWaiting()));
