@@ -70,7 +70,11 @@ html.awb-midnight {
 html.awb-midnight body, html.awb-midnight .sf-card, html.awb-midnight .file-card { background: #050912 !important; }
 html.awb-midnight .awb-meaning, html.awb-midnight .dwn-card, html.awb-midnight .dwn-rvcard, html.awb-midnight .awb-source { background: #0c1526 !important; border-color: rgba(158, 197, 255, 0.18) !important; }
 html.awb-midnight .awb-mtext, html.awb-midnight .dwn-meaning, html.awb-midnight .dwn-word, html.awb-midnight .awb-word { color: #e6eeff !important; }
-html.awb-midnight .awb-primary, html.awb-midnight .g-mode.is-on { background: linear-gradient(180deg, #9ec5ff, #6f9ce8) !important; color: #07101f !important; border-color: #9ec5ff !important; }
+html.awb-midnight .awb-primary { background: linear-gradient(180deg, #9ec5ff, #6f9ce8) !important; color: #07101f !important; border-color: #9ec5ff !important; }
+html.awb-midnight .g-mode.is-on { background: linear-gradient(180deg, rgba(158, 197, 255, 0.16), rgba(158, 197, 255, 0.05)) !important; color: #e6eeff !important; border-color: rgba(158, 197, 255, 0.55) !important; }
+html.awb-midnight .g-modename, html.awb-midnight .g-modedesc { color: #e6eeff !important; }
+html.awb-midnight .g-modebadge { color: #9ec5ff !important; border-color: rgba(158, 197, 255, 0.45) !important; }
+html.awb-midnight .awb-btn, html.awb-midnight .awb-help, html.awb-midnight .dwn-flag { background: rgba(158, 197, 255, 0.08) !important; color: #e6eeff !important; border-color: rgba(158, 197, 255, 0.22) !important; }
 
 /* --- Emoji Trail --- */
 .awb-trail { position: fixed; inset: 0; pointer-events: none; z-index: 60; overflow: hidden; }
