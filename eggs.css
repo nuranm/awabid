@@ -1,0 +1,157 @@
+/* ===== أوابد قريش — إيستر إيجز وانتقالات ===== */
+
+/* --- انتقالات الشاشات: Slide Push --- */
+@keyframes awbSlideIn {
+    from { opacity: 0; transform: translate3d(0, 14px, 0) scale(0.995); }
+    to   { opacity: 1; transform: none; }
+}
+.awb-start, .awb-board, .awb-end, .horo-help, .horo-board, .horo-end, .dwn {
+    animation: awbSlideIn 300ms cubic-bezier(0.2, 0.7, 0.3, 1) both;
+}
+
+/* --- انتقال بين الكلمات: Card Morph --- */
+@keyframes awbWordIn {
+    from { opacity: 0.35; transform: scale(0.985); }
+    to   { opacity: 1; transform: none; }
+}
+.awb-meaning.awb-wordin, .awb-build.awb-wordin, .awb-hand.awb-wordin {
+    animation: awbWordIn 280ms cubic-bezier(0.2, 0.7, 0.3, 1) both;
+}
+
+/* --- Gravity Drop --- */
+@keyframes awbDrop {
+    from { opacity: 0; transform: translate3d(0, -26px, 0); }
+    to   { opacity: 1; transform: none; }
+}
+html.awb-drop .g-mode,
+html.awb-drop .sf-group,
+html.awb-drop .file-group,
+html.awb-drop .awb-start > * {
+    animation: awbDrop 420ms cubic-bezier(0.2, 0.8, 0.25, 1) both;
+}
+html.awb-drop .g-mode:nth-child(1) { animation-delay: 40ms; }
+html.awb-drop .g-mode:nth-child(2) { animation-delay: 110ms; }
+html.awb-drop .g-mode:nth-child(3) { animation-delay: 180ms; }
+
+/* --- Logo Spin --- */
+@keyframes awbSpin {
+    from { transform: rotate(0deg) scale(1); }
+    55%  { transform: rotate(200deg) scale(1.06); }
+    to   { transform: rotate(360deg) scale(1); }
+}
+.awb-logo-spin { display: inline-block; animation: awbSpin 700ms cubic-bezier(0.3, 0.7, 0.3, 1) both; }
+
+/* --- Barrel Roll --- */
+@keyframes awbRoll {
+    from { transform: rotate(0deg); }
+    to   { transform: rotate(360deg); }
+}
+html.awb-roll body { animation: awbRoll 900ms cubic-bezier(0.4, 0.1, 0.3, 1) both; }
+
+/* --- Disco Mode --- */
+@keyframes awbDiscoHue { from { filter: hue-rotate(0deg) saturate(1.25); } to { filter: hue-rotate(360deg) saturate(1.25); } }
+@keyframes awbDiscoGlow {
+    0%   { box-shadow: 0 0 0 0 rgba(242, 193, 78, 0); }
+    50%  { box-shadow: 0 0 42px 8px rgba(242, 193, 78, 0.28); }
+    100% { box-shadow: 0 0 0 0 rgba(242, 193, 78, 0); }
+}
+html.awb-disco .sf-card, html.awb-disco .file-card { animation: awbDiscoHue 6s linear infinite, awbDiscoGlow 2.4s ease-in-out infinite; }
+html.awb-disco .awb-tile { animation: awbDiscoHue 4s linear infinite reverse; }
+
+/* --- Midnight Mode --- */
+html.awb-midnight {
+    --ink-0: #050912;
+    --ink-1: #08101f;
+    --gold: #9ec5ff;
+    --gold-2: #7aa7ee;
+    --on-dark: #e6eeff;
+    --on-dark-2: #a9bcd8;
+}
+html.awb-midnight body, html.awb-midnight .sf-card, html.awb-midnight .file-card { background: #050912 !important; }
+html.awb-midnight .awb-meaning, html.awb-midnight .dwn-card, html.awb-midnight .dwn-rvcard, html.awb-midnight .awb-source { background: #0c1526 !important; border-color: rgba(158, 197, 255, 0.18) !important; }
+html.awb-midnight .awb-mtext, html.awb-midnight .dwn-meaning, html.awb-midnight .dwn-word, html.awb-midnight .awb-word { color: #e6eeff !important; }
+html.awb-midnight .awb-primary, html.awb-midnight .g-mode.is-on { background: linear-gradient(180deg, #9ec5ff, #6f9ce8) !important; color: #07101f !important; border-color: #9ec5ff !important; }
+
+/* --- Emoji Trail --- */
+.awb-trail { position: fixed; inset: 0; pointer-events: none; z-index: 60; overflow: hidden; }
+.awb-trail span {
+    position: absolute; font-size: 18px; line-height: 1; will-change: transform, opacity;
+    animation: awbTrailFade 900ms ease-out forwards;
+}
+@keyframes awbTrailFade {
+    from { opacity: 0.95; transform: translate(-50%, -50%) scale(1); }
+    to   { opacity: 0; transform: translate(-50%, -160%) scale(0.6); }
+}
+
+/* --- Secret Card / Toast --- */
+.awb-secret {
+    position: fixed; inset: 0; z-index: 80; display: flex; align-items: center; justify-content: center;
+    padding: 18px; background: rgba(6, 4, 2, 0.72); animation: awbSlideIn 260ms ease-out both;
+}
+.awb-secret-card {
+    max-width: 340px; width: 100%; background: linear-gradient(180deg, #241a0c, #16100a);
+    border: 1px solid rgba(242, 193, 78, 0.45); border-radius: 22px; padding: 20px 18px 16px;
+    text-align: center; color: #f6eeda; font-family: inherit;
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 226, 160, 0.14);
+}
+.awb-secret-card h3 { margin: 0 0 6px; font-size: 20px; color: #f2c14e; }
+.awb-secret-card p { margin: 0 0 10px; font-size: 13.5px; line-height: 1.85; color: #cbb894; }
+.awb-secret-card b { color: #f6eeda; }
+.awb-secret-card button {
+    font-family: inherit; font-size: 14px; font-weight: 700; cursor: pointer; width: 100%;
+    padding: 12px 10px; border-radius: 13px; border: 1px solid rgba(242, 193, 78, 0.5);
+    background: linear-gradient(180deg, #f2c14e, #d9a227); color: #241b06;
+}
+
+.awb-toast {
+    position: fixed; left: 50%; bottom: 22px; transform: translateX(-50%);
+    z-index: 70; background: rgba(20, 14, 7, 0.94); border: 1px solid rgba(242, 193, 78, 0.4);
+    color: #f6eeda; font-size: 13px; padding: 9px 14px; border-radius: 999px;
+    animation: awbSlideIn 240ms ease-out both; pointer-events: none; max-width: 88vw; text-align: center;
+}
+
+/* --- Footer: cat + motion toggle --- */
+.awb-footrow {
+    display: flex; align-items: center; justify-content: center; gap: 10px;
+    margin-top: 10px; flex-wrap: wrap; font-size: 11.5px;
+}
+.awb-motionbtn {
+    font-family: inherit; font-size: 11.5px; font-weight: 700; cursor: pointer;
+    padding: 7px 12px; border-radius: 999px; border: 1px solid rgba(242, 193, 78, 0.32);
+    background: rgba(242, 193, 78, 0.08); color: #e7d9b8;
+}
+.awb-motionbtn[aria-pressed="true"] { color: #f2c14e; border-color: rgba(242, 193, 78, 0.6); }
+.awb-cat {
+    cursor: pointer; font-size: 17px; line-height: 1; padding: 4px 6px; border-radius: 10px;
+    background: transparent; border: 0; filter: grayscale(0.15);
+    transition: transform 160ms ease;
+}
+.awb-cat:hover, .awb-cat:focus-visible { transform: translateY(-2px) scale(1.12); }
+.awb-cat.awb-cat-pop { animation: awbCatPop 620ms ease-out both; }
+@keyframes awbCatPop {
+    0% { transform: translateY(0) scale(1); }
+    30% { transform: translateY(-10px) scale(1.25) rotate(-8deg); }
+    60% { transform: translateY(0) scale(1.05) rotate(6deg); }
+    100% { transform: translateY(0) scale(1) rotate(0); }
+}
+
+/* --- احترام تقليل الحركة + زر الإطفاء --- */
+@media (prefers-reduced-motion: reduce) {
+    .awb-start, .awb-board, .awb-end, .horo-help, .horo-board, .horo-end, .dwn,
+    .awb-meaning.awb-wordin, .awb-build.awb-wordin, .awb-hand.awb-wordin,
+    html.awb-drop .g-mode, html.awb-drop .sf-group, html.awb-drop .file-group, html.awb-drop .awb-start > *,
+    .awb-logo-spin, html.awb-roll body, html.awb-disco .sf-card, html.awb-disco .file-card,
+    html.awb-disco .awb-tile, .awb-cat.awb-cat-pop {
+        animation: none !important;
+    }
+    .awb-trail { display: none !important; }
+}
+html.awb-nomotion .awb-start, html.awb-nomotion .awb-board, html.awb-nomotion .awb-end,
+html.awb-nomotion .horo-help, html.awb-nomotion .horo-board, html.awb-nomotion .horo-end, html.awb-nomotion .dwn,
+html.awb-nomotion .awb-meaning.awb-wordin, html.awb-nomotion .awb-build.awb-wordin, html.awb-nomotion .awb-hand.awb-wordin,
+html.awb-nomotion .g-mode, html.awb-nomotion .sf-group, html.awb-nomotion .file-group,
+html.awb-nomotion .awb-logo-spin, html.awb-nomotion body,
+html.awb-nomotion .awb-tile, html.awb-nomotion .awb-cat {
+    animation: none !important;
+}
+html.awb-nomotion .awb-trail { display: none !important; }
